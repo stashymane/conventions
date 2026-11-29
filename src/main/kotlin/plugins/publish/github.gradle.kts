@@ -20,8 +20,8 @@ pluginManager.withPlugin("com.vanniktech.maven.publish") {
                 val repository = providers.gradleProperty("GITHUB_PACKAGES_REPOSITORY")
                 url = uri("https://maven.pkg.github.com/${repository.get()}")
                 credentials {
-                    username = providers.githubUsername().get()
-                    password = providers.githubPassword().get()
+                    username = providers.githubUsername().orNull
+                    password = providers.githubPassword().orNull
                 }
             }
         }
