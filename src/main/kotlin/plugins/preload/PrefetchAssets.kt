@@ -35,6 +35,7 @@ abstract class PrefetchAssets @Inject constructor(
     fun font(href: String, configure: Action<in LinkAsset> = Action {}) = asset(href) {
         asType.convention("font")
         crossorigin.convention(true)
+        type.convention(this.href.map(::fontContentType))
         configure.execute(this)
     }
 

@@ -32,3 +32,14 @@ abstract class LinkAsset {
     @get:Input
     abstract val crossorigin: Property<Boolean>
 }
+
+private val FONT_CONTENT_TYPES = mapOf(
+    "ttf" to "font/ttf",
+    "otf" to "font/otf",
+    "woff" to "font/woff",
+    "woff2" to "font/woff2",
+)
+
+/** Content type for a font [href] by file extension, or null when unknown. */
+internal fun fontContentType(href: String): String? =
+    FONT_CONTENT_TYPES[href.substringBefore('?').substringBefore('#').substringAfterLast('.').lowercase()]
