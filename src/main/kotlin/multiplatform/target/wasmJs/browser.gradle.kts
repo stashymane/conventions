@@ -1,12 +1,10 @@
-@file:OptIn(ExperimentalWasmDsl::class)
+@file:OptIn(ExperimentalJsTestDsl::class, ExperimentalWasmDsl::class)
 
 package multiplatform.target.wasmJs
 
-import multiplatform.target.util.TestBrowser
+import org.jetbrains.kotlin.gradle.ExperimentalJsTestDsl
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
-
-val browserLocations = TestBrowser.getLocations(rootProject)
 
 plugins {
     id("multiplatform.target.wasmJs.common")
@@ -15,14 +13,9 @@ plugins {
 configure<KotlinMultiplatformExtension> {
     wasmJs {
         browser {
-            testTask {
-                useKarma {
-                    useChromiumHeadless()
-                }
-
-                browserLocations.forEach { (browser, location) ->
-                    location.orNull?.let { environment(browser.envName, it) }
-                }
+            test {
+                headless = true
+                chromium()
             }
         }
     }
