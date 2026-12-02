@@ -1,9 +1,8 @@
-@file:OptIn(ExperimentalJsTestDsl::class, ExperimentalWasmDsl::class)
+@file:OptIn(ExperimentalJsTestDsl::class)
 
 package multiplatform.target.wasmJs
 
 import org.jetbrains.kotlin.gradle.ExperimentalJsTestDsl
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 
 plugins {

@@ -1,10 +1,7 @@
-@file:OptIn(InternalDokkaGradlePluginApi::class)
-
 package plugins
 
 import org.jetbrains.dokka.gradle.DokkaExtension
 import org.jetbrains.dokka.gradle.engine.plugins.DokkaHtmlPluginParameters
-import org.jetbrains.dokka.gradle.internal.InternalDokkaGradlePluginApi
 import plugins.dokka.DokkaAssetsTask
 import plugins.dokka.ReadmeModuleDocsTask
 
