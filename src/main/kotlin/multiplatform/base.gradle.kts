@@ -24,6 +24,7 @@ configure<KotlinMultiplatformExtension> {
         freeCompilerArgs.addAll(
             "-Xreturn-value-checker=check",
             "-Xcontext-sensitive-resolution",
+            "-Xfull-value-classes",
         )
     }
 
