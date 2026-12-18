@@ -22,7 +22,6 @@ configure<KotlinMultiplatformExtension> {
     compilerOptions {
         optIn.addAll("kotlin.time.ExperimentalTime", "kotlin.uuid.ExperimentalUuidApi")
         freeCompilerArgs.addAll(
-            "-Xreturn-value-checker=check",
             "-Xcontext-sensitive-resolution",
             "-Xfull-value-classes",
         )
